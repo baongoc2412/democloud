@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Cloud Render - Giải Phương Trình</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f0f2f5; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+            text-align: center; 
+            max-width: 400px;
+        }
+        h2 { color: #333; margin-top: 0; }
+        .equation-box { margin: 20px 0; font-size: 18px; }
+        input { 
+            width: 60px; 
+            padding: 8px; 
+            margin: 0 5px; 
+            text-align: center; 
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button { 
+            padding: 12px 24px; 
+            background-color: #007bff; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { background-color: #0056b3; }
+        #result { 
+            margin-top: 25px; 
+            font-weight: bold; 
+            color: #d9534f; 
+            font-size: 18px;
+            min-height: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Giải Phương Trình</h2>
+    <p>Nhập hệ số cho phương trình: <br> <strong>ax² + bx + c = 0</strong></p>
+    
+    <div class="equation-box">
+        <input type="number" id="a" placeholder="a"> x² +
+        <input type="number" id="b" placeholder="b"> x +
+        <input type="number" id="c" placeholder="c"> = 0
+    </div>
+    
+    <button onclick="solve()">Tính Toán</button>
+    
+    <div id="result">Vui lòng nhập số và bấm tính toán!</div>
+</div>
+
+<script>
+    function solve() {
+        let a = parseFloat(document.getElementById('a').value);
+        let b = parseFloat(document.getElementById('b').value);
+        let c = parseFloat(document.getElementById('c').value);
+        let resultDiv = document.getElementById('result');
+
+        if (isNaN(a) || isNaN(b) || isNaN(c)) {
+            resultDiv.innerHTML = "⚠️ Vui lòng nhập đầy đủ các hệ số a, b, c!";
+            return;
+        }
+
+        if (a === 0) {
+            if (b === 0) {
+                resultDiv.innerHTML = c === 0 ? "Phương trình có vô số nghiệm" : "Phương trình vô nghiệm";
+            } else {
+                let x = -c / b;
+                resultDiv.innerHTML = "Đây là phương trình bậc 1. <br> Nghiệm x = " + x.toFixed(2);
+            }
+            return;
+        }
+
+        let delta = b * b - 4 * a * c;
+        if (delta < 0) {
+            resultDiv.innerHTML = "Phương trình vô nghiệm (Δ < 0)";
+        } else if (delta === 0) {
+            let x = -b / (2 * a);
+            resultDiv.innerHTML = "Phương trình có nghiệm kép: <br> x₁ = x₂ = " + x.toFixed(2);
+        } else {
+            let x1 = (-b + Math.sqrt(delta)) / (2 * a);
+            let x2 = (-b - Math.sqrt(delta)) / (2 * a);
+            resultDiv.innerHTML = "Phương trình có 2 nghiệm phân biệt:<br> x₁ = " + x1.toFixed(2) + "<br> x₂ = " + x2.toFixed(2);
+        }
+    }
+</script>
+
+</body>
+</html>
